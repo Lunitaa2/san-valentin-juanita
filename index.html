@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Juanita ❤️</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #ffe6ea; /* Fondo rosado suave */
+        font-family: "Arial", sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden; /* Para que no aparezcan barras de scroll cuando el botón se mueva */
+      }
+
+      .container {
+        text-align: center;
+        z-index: 1;
+      }
+
+      h1 {
+        color: #d32f2f; /* Rojo intenso */
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .mascotas {
+        font-size: 6rem; /* Emojis grandes */
+        margin-bottom: 20px;
+        animation: bounce 2s infinite;
+      }
+
+      .btn-container {
+        margin-top: 30px;
+        position: relative;
+        height: 100px; /* Espacio reservado para los botones */
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      button {
+        font-size: 1.5rem;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: transform 0.2s;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      #yesBtn {
+        background-color: #ff4081; /* Rosado fuerte */
+        color: white;
+      }
+
+      #yesBtn:hover {
+        transform: scale(1.1);
+        background-color: #f50057;
+      }
+
+      #noBtn {
+        background-color: #ffffff;
+        color: #d32f2f;
+        border: 2px solid #ef9a9a;
+        position: absolute; /* Necesario para moverlo libremente */
+        left: 55%; /* Posición inicial */
+      }
+
+      /* Animación suave para los emojis */
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Mensaje final oculto */
+      #mensaje-final {
+        display: none;
+        color: #d32f2f;
+        font-size: 2rem;
+        margin-top: 20px;
+        animation: fadeIn 1s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="mascotas">🐨 ❤️ 🐼</div>
+
+      <h1>Juanita, will you be my valentine?</h1>
+
+      <div class="btn-container">
+        <button id="yesBtn" onclick="aceptar()">YES</button>
+        <button id="noBtn" onmouseover="moverBoton()" onclick="moverBoton()">
+          NO
+        </button>
+      </div>
+
+      <div id="mensaje-final">¡SABÍA QUE DIRÍAS QUE SÍ! Te amo 💖</div>
+    </div>
+
+    <script>
+      function moverBoton() {
+        const noBtn = document.getElementById("noBtn");
+        const anchoVentana = window.innerWidth;
+        const altoVentana = window.innerHeight;
+
+        // Calcular nueva posición aleatoria
+        const nuevoX = Math.random() * (anchoVentana - 150); // Restamos el ancho aprox del botón
+        const nuevoY = Math.random() * (altoVentana - 100);
+
+        // Aplicar nueva posición
+        noBtn.style.position = "fixed"; // Cambiamos a fixed para moverlo por toda la pantalla
+        noBtn.style.left = nuevoX + "px";
+        noBtn.style.top = nuevoY + "px";
+      }
+
+      function aceptar() {
+        // Ocultar botones y mostrar mensaje
+        document.querySelector(".btn-container").style.display = "none";
+        document.querySelector("h1").innerText = "¡Yay!";
+        document.getElementById("mensaje-final").style.display = "block";
+
+        // Efecto extra: lluvia de corazones (opcional)
+        crearCorazones();
+      }
+
+      function crearCorazones() {
+        setInterval(() => {
+          const corazon = document.createElement("div");
+          corazon.innerHTML = "❤️";
+          corazon.style.position = "fixed";
+          corazon.style.left = Math.random() * 100 + "vw";
+          corazon.style.top = "-10px";
+          corazon.style.fontSize = Math.random() * 30 + 20 + "px";
+          corazon.style.animation = "caer 3s linear";
+          document.body.appendChild(corazon);
+
+          setTimeout(() => corazon.remove(), 3000);
+        }, 100);
+
+        const style = document.createElement("style");
+        style.innerHTML = `
+                @keyframes caer {
+                    to { transform: translateY(100vh); }
+                }
+            `;
+        document.head.appendChild(style);
+      }
+    </script>
+  </body>
+</html>
